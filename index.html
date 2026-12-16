@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Aaruhi</title>
+<meta name="claude:search" content="A romantic love-letter website made for a long-distance girlfriend. Open a sealed letter, browse a polaroid photo wall, a glowing gallery from a day at an art exhibition, a grid of favourite selfies with a zoom view and a strip of short videos, flip cards of reasons I love you, a black-and-white film strip of an airport reunion hug, a wall of video-call screenshots in phone frames, a 'Your Arpan' section of instant-film mirror shots, selfies and a short clip from him, open 'open when' envelopes and watch a countdown to the next hug and to the monthly and yearly anniversaries. A floating button plays a background love song. Night-sky scene with two little houses joined by a string of fairy lights and rising hearts, in berry, rose and warm gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender: a love letter you can walk through
+   IDEA a long-distance love letter: two homes under one night sky, joined by fairy lights
+   PICTURE night scene, two houses on far hills, a glowing string of lights and hearts between
+   COLOUR deep berry night, rose, warm fairy-light gold, blush paper
+   TYPE Parisienne handwriting for headings + Nunito
+   LAYOUT title over full-width scene; then bands that stack on a phone */
+:root{color-scheme:dark;--bg:#24091f;--bg2:#330d2c;--ink:#fde8ef;--soft:#e7b9ca;--rose:#ff6f9c;--gold:#ffd27a;--paper:#fff6f0;--pink:#ffd6e3;--pin:#5a1440}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Parisienne,cursive;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,58px);color:var(--pink)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--soft);max-width:60ch;margin:8px 0 26px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:linear-gradient(#14051a,#2e0b2a 70%,var(--bg));padding:clamp(28px,4vw,48px) max(5vw,16px) 0;overflow:hidden}
+.hero h1{font-size:clamp(64px,11vw,128px);color:#fff;text-shadow:0 0 28px rgba(255,111,156,.55)}
+.hero .sub{font-size:clamp(17px,2vw,21px);color:var(--soft);max-width:34ch;margin:6px 0 20px}
+.btn{background:var(--rose);color:#2a0620;border:0;border-radius:999px;padding:14px 26px;font-weight:800;min-height:48px;box-shadow:0 8px 24px rgba(255,111,156,.35)}
+.btn:hover{background:#ff8db1}
+.scene{position:relative;height:clamp(150px,37vw,440px);margin:10px calc(-1*max(5vw,16px)) 0}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.hearts span{position:absolute;bottom:-30px;color:var(--rose);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.9}100%{transform:translateY(-120vh) scale(1.1);opacity:0}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="banner" id="banner" hidden></div>
+    <h1>For my Aaruhi</h1>
+    <p class="sub">Two homes, one sky. A little corner of the internet that belongs only to you.</p>
+    <button class="btn" id="openLetter">Open your letter 💌</button>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <radialGradient id="moon"><stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffd9a8"/></radialGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hillF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1240"/><stop offset="1" stop-color="#24091f"/></linearGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f35"/><stop offset="1" stop-color="#2a0b26"/></linearGradient>
+        <g id="house"><path d="M-46 0V-56L0-96 46-56V0Z" fill="#5c1a4c"/><path d="M0-96 46-56V0H0Z" fill="#4a1340"/><path d="M-58-52 0-104 58-52" fill="none" stroke="#7a2763" stroke-width="10" stroke-linecap="round"/><rect x="-18" y="-50" width="24" height="24" rx="3" fill="#ffd27a"/><circle cx="-6" cy="-38" r="34" fill="url(#glow)"/><rect x="14" y="-30" width="18" height="30" rx="2" fill="#2e0b2a"/></g>
+        <path id="ht" d="M0 4C-6-2-12-6-12-11a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 5-6 9-12 15Z"/>
+      </defs>
+      <g id="stars"></g>
+      <circle cx="960" cy="90" r="46" fill="url(#moon)"/><circle cx="978" cy="80" r="40" fill="#2a0b28" opacity=".12"/>
+      <path d="M0 360Q300 250 600 330T1200 300V440H0Z" fill="url(#hillB)"/>
+      <path d="M-20 440V300Q120 230 300 300T420 440Z" fill="url(#hillF)"/>
+      <path d="M780 440Q840 280 1000 290T1220 320V440Z" fill="url(#hillF)"/>
+      <use href="#house" x="190" y="296"/>
+      <use href="#house" x="1010" y="300" transform="scale(1)"/>
+      <path id="wire" d="M204 222Q600 380 1024 226" fill="none" stroke="#c98aa8" stroke-width="2" opacity=".7"/>
+      <g id="bulbs"></g>
+    </svg>
+    <div class="hearts" id="hearts"></div>
+  </div>
+</header>
+
+<style>
+.overlay{position:fixed;inset:0;background:rgba(20,4,18,.75);display:none;place-items:center;padding:16px;z-index:9;overflow:auto}
+.overlay.on{display:grid}
+.letter{background:var(--paper);color:#3a0d2c;max-width:620px;width:100%;border-radius:6px;padding:clamp(24px,5vw,52px);box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative;animation:pop .5s ease-out;background-image:repeating-linear-gradient(transparent 0 33px,#f3d9de 33px 34px)}
+@keyframes pop{from{transform:translateY(30px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.letter h3{font-family:Parisienne,cursive;font-weight:400;font-size:44px;margin:0 0 10px;color:#b0245e}
+.letter p{margin:0 0 14px;line-height:34px}
+.letter .sign{font-family:Parisienne,cursive;font-size:34px;color:#b0245e;text-align:right}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#f7dbe4;color:#7a1844;font-size:22px}
+</style>
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-label="Letter for Aaruhi">
+  <article class="letter">
+    <button class="x" id="closeLetter" aria-label="Close letter">×</button>
+    <img src="media/p6.jpg" alt="Us in the car" style="display:block;width:min(100%,360px);margin:6px auto 22px;border:10px solid #fff;border-bottom-width:30px;box-shadow:0 10px 24px rgba(0,0,0,.25);transform:rotate(-2deg)">
+    <h3>My Aaruhi,</h3>
+    <p>I know there are a lot of kilometres between us, but somehow you are still the first thing I think about every morning and the voice I most want to hear at night.</p>
+    <p>Our calls on my evening walks, the games we play, the songs we jam to together: those little moments are my favourite part of every single day.</p>
+    <p>You're my wifey, my small baby, my favourite person to be silly with. Thank you for being so patient with the distance, and for loving me the way you do.</p>
+    <p>One day there won't be a screen between us. Until then, this little place is yours.</p>
+    <p class="sign">Forever yours, Arpan</p>
+  </article>
+</div>
+
+<style>
+.count{background:var(--bg2)}
+.count .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:#4a1240;border-radius:18px;padding:14px 6px;text-align:center}
+.tile b{display:block;font-size:clamp(30px,7vw,60px);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.tile small{color:var(--soft);font-size:14px}
+.annis{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.anni{background:linear-gradient(135deg,#5a1440,#3a0d35);border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px}
+.anni b{flex:none;min-width:max-content;font-size:clamp(30px,5vw,44px);color:var(--rose);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.anni p{margin:0;color:var(--soft);font-size:15px;line-height:1.35}
+.anni p strong{color:var(--ink);display:block;font-size:17px}
+@media(max-width:600px){.annis{grid-template-columns:minmax(0,1fr)}}
+.banner{display:inline-block;background:var(--gold);color:#3a0d2c;font-weight:800;border-radius:999px;padding:8px 18px;margin-bottom:14px}
+.note{font-size:13px;color:var(--soft);opacity:.8;margin-top:12px}
+@media(max-width:700px){.count .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band count">
+  <div class="wrap">
+    <div>
+      <h2>Until I hug you again</h2>
+      <p class="lead" id="meetLine">Every day apart is one day closer.</p>
+    </div>
+    <div>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="annis" id="annis"></div>
+  </div>
+</section>
+
+<style>
+.film-band{background:#0d0409}
+.film{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;scrollbar-width:thin;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fr{flex:0 0 auto;scroll-snap-align:center;padding:32px 7px 30px;background:repeating-linear-gradient(90deg,rgba(255,240,225,.8) 0 12px,transparent 12px 30px) 0 10px/100% 10px repeat-x,repeating-linear-gradient(90deg,rgba(255,240,225,.8) 0 12px,transparent 12px 30px) 0 calc(100% - 10px)/100% 10px repeat-x,#151013}
+.fr button{border:0;padding:0;background:none;cursor:zoom-in;display:block}
+.fr img{height:clamp(190px,32vw,330px);width:auto;max-width:calc(84vw - 14px);display:block;border-radius:2px;filter:grayscale(1) contrast(1.05);transition:filter .4s}
+.fr button:hover img{filter:grayscale(.6) contrast(1.05) sepia(.25)}
+.fr p{margin:8px 0 2px;font-family:Parisienne,cursive;font-size:23px;line-height:1.1;color:#f3e6d8;text-align:center;max-width:0;min-width:100%}
+</style>
+<section class="band film-band">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>That airport hug</h2><p class="lead">Some hugs stay with you for weeks. This is the one I keep replaying until the next one.</p></div>
+      <div class="navs"><button class="nb" id="fprev" aria-label="Previous frame">‹</button><button class="nb" id="fnext" aria-label="Next frame">›</button></div>
+    </div>
+    <div class="film" id="film"></div>
+  </div>
+</section>
+
+<style>
+.wall{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 6px 30px;scrollbar-width:thin}
+.pol{cursor:zoom-in;flex:0 0 auto;max-width:86vw;scroll-snap-align:center;background:#fffaf5;color:#3a0d2c;padding:12px 12px 16px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(var(--r));transition:transform .3s}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol .ph{height:clamp(240px,40vw,360px);border-radius:2px;overflow:hidden;background:#f3d9de}
+.pol img{height:100%;width:auto;max-width:calc(86vw - 24px);object-fit:cover;display:block}
+.pol p{font-family:Parisienne,cursive;font-size:26px;margin:10px 0 0;text-align:center;line-height:1.1;max-width:0;min-width:100%}
+.navs{display:flex;gap:10px;justify-content:flex-end}
+.nb{width:48px;height:48px;border-radius:50%;border:2px solid var(--rose);background:transparent;color:var(--rose);font-size:20px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+</style>
+<section class="band" id="photos">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Our little world</h2><p class="lead">All the places we've been, all the faces we've pulled, and all the moments I keep replaying.</p></div>
+      <div class="navs"><button class="nb" id="prev" aria-label="Previous photo">‹</button><button class="nb" id="next" aria-label="Next photo">›</button></div>
+    </div>
+    <div class="wall" id="wall"></div>
+  </div>
+</section>
+
+<style>
+.faces{columns:4 210px;column-gap:18px}
+.face-p{break-inside:avoid;margin:0 0 18px;background:#fffaf5;padding:8px 8px 10px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(var(--r));transition:transform .25s;cursor:zoom-in;border:0;width:100%;display:block;text-align:center;color:#3a0d2c;font:inherit}
+.face-p:hover{transform:rotate(0) scale(1.02)}
+.face-p img{width:100%;display:block;border-radius:2px}
+.face-p span{display:block;font-family:Parisienne,cursive;font-size:23px;line-height:1.15;margin-top:6px}
+.lb img{max-width:min(92vw,900px);max-height:78vh;display:block;border:10px solid #fff;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb figure{margin:0;text-align:center;position:relative}
+.lb figcaption{font-family:Parisienne,cursive;font-size:32px;color:#fff;margin-top:10px}
+</style>
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>My favourite face</h2>
+    <p class="lead">Pouting, sleepy, grumpy or smiling, every version of you is my favourite. Tap any photo to see it bigger.</p>
+    <div class="faces" id="faces"></div>
+  </div>
+</section>
+<div class="overlay lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <figure><button class="x" id="lbx" aria-label="Close photo" style="top:-8px;right:-8px">×</button><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+</div>
+
+<style>
+.garden-band{background:radial-gradient(ellipse at 20% 0%,#3d1250,transparent 60%),radial-gradient(ellipse at 90% 100%,#4a1a2e,transparent 60%),#12040f}
+.garden{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:12px}
+.gp{grid-row:span 2;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#2a0b26;position:relative;box-shadow:0 0 0 1px rgba(255,210,122,.18),0 12px 30px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.gp:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,210,122,.5),0 0 34px rgba(255,111,156,.35)}
+.gp.w{grid-column:span 2}
+.gp.big{grid-column:span 2;grid-row:span 4}
+.gp img{width:100%;height:100%;object-fit:cover;display:block}
+.gp span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(18,4,15,.85));color:#fff;font-family:Parisienne,cursive;font-size:24px;line-height:1.1;text-align:left}
+</style>
+<section class="band garden-band">
+  <div class="wrap">
+    <h2>Our day at NMACC</h2>
+    <p class="lead">Flowers on every wall, lights falling like stars, and somehow you were still the most beautiful thing in the whole exhibition.</p>
+    <div class="garden" id="garden"></div>
+  </div>
+</section>
+
+<style>
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 24px}
+.clip{flex:0 0 auto;scroll-snap-align:center;margin:0;background:#4a1240;border-radius:22px;padding:10px;max-width:88vw}
+.clip video{display:block;height:clamp(300px,52vh,460px);width:auto;max-width:calc(88vw - 20px);border-radius:14px;background:#14051a;object-fit:cover}
+.clip.wide video{height:auto;width:min(640px,calc(88vw - 20px));aspect-ratio:16/9}
+.reel{align-items:center}
+.clip figcaption{color:var(--soft);font-size:15px;padding:8px 6px 2px;max-width:0;min-width:100%}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Little moments on replay</h2><p class="lead">The clips I watch when I miss you. Tap one to play.</p></div>
+      <div class="navs"><button class="nb" id="vprev" aria-label="Previous video">‹</button><button class="nb" id="vnext" aria-label="Next video">›</button></div>
+    </div>
+    <div class="reel" id="reel"></div>
+  </div>
+</section>
+
+<style>
+.day{background:var(--bg2)}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:10px;position:relative}
+.stop{background:#4a1240;border-radius:20px;padding:20px 16px}
+.stop .t{font-weight:800;color:var(--gold);white-space:nowrap}
+.stop h4{margin:6px 0 4px;font-size:18px}
+.stop p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.line{grid-template-columns:minmax(0,1fr)}.stop{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 12px}.stop .t{grid-row:span 2}}
+</style>
+<section class="band day">
+  <div class="wrap">
+    <h2>A day with you, from far away</h2>
+    <p class="lead">The distance is real, but so is every one of these.</p>
+    <div class="line" id="line"></div>
+  </div>
+</section>
+
+<style>
+.calls-band{background:linear-gradient(#24091f,#1a0618)}
+.calls{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.cl{border:0;padding:8px 8px 10px;background:#14051a;border-radius:30px;box-shadow:0 0 0 2px #5a1440,0 18px 40px rgba(0,0,0,.45);cursor:zoom-in;position:relative;color:var(--ink);font:inherit;text-align:center;transition:transform .25s}
+.cl:hover{transform:translateY(-4px) rotate(-1deg)}
+.cl img{width:100%;aspect-ratio:720/1333;object-fit:cover;border-radius:22px;display:block}
+.cl i{position:absolute;top:18px;left:50%;transform:translateX(-50%);background:rgba(20,5,26,.72);color:#fff;font-style:normal;font-size:13px;font-weight:800;border-radius:999px;padding:3px 11px 3px 9px;white-space:nowrap}
+.cl i::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rose);margin-right:6px;vertical-align:1px;box-shadow:0 0 8px var(--rose)}
+.cl span{display:block;font-family:Parisienne,cursive;font-size:23px;line-height:1.15;margin:8px 2px 0;color:var(--pink)}
+</style>
+<section class="band calls-band">
+  <div class="wrap">
+    <h2>On call with you</h2>
+    <p class="lead">Half our love story happens through a screen. These are the screenshots I couldn't stop myself from taking. Tap one to see it bigger.</p>
+    <div class="calls" id="calls"></div>
+  </div>
+</section>
+
+<style>
+.reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{perspective:900px;height:170px;border:0;background:none;padding:0;color:inherit;text-align:center}
+.in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;padding:16px;backface-visibility:hidden}
+.front{background:linear-gradient(150deg,#ff6f9c,#c2366f);color:#fff}
+.front b{font-family:Parisienne,cursive;font-size:54px;font-weight:400;line-height:1}
+.front small{display:block;font-size:13px;opacity:.85}
+.back{background:var(--paper);color:#3a0d2c;transform:rotateY(180deg);font-weight:600;font-size:16px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Reasons I love you</h2>
+    <p class="lead">Tap a card. Then tap another. There are more than twelve, but these fit on the screen.</p>
+    <div class="reasons" id="reasons"></div>
+  </div>
+</section>
+
+<style>
+.me-band{background:radial-gradient(ellipse at 85% 0%,#4a1240,transparent 55%),radial-gradient(ellipse at 0% 100%,#3d1250,transparent 50%),#1a0618}
+.instax{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 8px 30px;margin-bottom:18px;scrollbar-width:thin}
+.ix{flex:0 0 auto;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in;transform:rotate(var(--r));transition:transform .3s;width:clamp(190px,24vw,250px);color:var(--pink);font:inherit;text-align:center}
+.ix:hover{transform:rotate(0) scale(1.03)}
+.ix img{width:100%;display:block;border-radius:6px;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.ix span{display:block;font-family:Parisienne,cursive;font-size:24px;line-height:1.15;margin-top:10px}
+.sub-h{font-family:Parisienne,cursive;font-size:34px;color:var(--gold);margin:6px 0 14px;font-weight:400}
+.mine{columns:4 210px;column-gap:18px}
+.mv{cursor:default}
+.mv video{width:100%;display:block;border-radius:2px;background:#14051a}
+</style>
+<section class="band me-band">
+  <div class="wrap">
+    <h2>Your Arpan</h2>
+    <p class="lead">For the days you miss my face. Every one of these is yours, the good angles, the sleepy ones and the 1 am ones. Tap any photo to see it bigger.</p>
+    <h3 class="sub-h">On film</h3>
+    <div class="instax" id="instax"></div>
+    <h3 class="sub-h">All of me, for you</h3>
+    <div class="mine" id="mine"></div>
+    <h3 class="sub-h">Garba night</h3>
+    <div class="mine" id="garba"></div>
+  </div>
+</section>
+
+<style>
+.ow{background:var(--bg2)}
+.envs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.env{background:#ffe3ec;color:#3a0d2c;border:0;border-radius:14px;padding:0;text-align:left;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .2s}
+.env:hover{transform:translateY(-3px)}
+.flap{height:64px;background:linear-gradient(160deg,#ffb3c9,#ff8fb1);clip-path:polygon(0 0,100% 0,50% 100%);position:relative}
+.env .hd{padding:6px 20px 18px;font-weight:800;font-size:18px}
+.env .hd small{display:block;font-weight:600;color:#9a3a66;font-size:14px}
+.env .msg{display:none;padding:0 20px 22px;line-height:1.55}
+.env.o .msg{display:block}
+.env.o .flap{background:linear-gradient(160deg,#ffd27a,#ffb35c)}
+</style>
+<section class="band ow">
+  <div class="wrap">
+    <h2>Open when…</h2>
+    <p class="lead">For the days I can't be there in person. Only open the one you need. (Okay, you'll open all of them.)</p>
+    <div class="envs" id="envs"></div>
+  </div>
+</section>
+
+<style>
+.end{text-align:center;background:linear-gradient(var(--bg),#14051a)}
+.end h2{font-size:clamp(44px,8vw,84px);color:#fff}
+.end p{color:var(--soft);max-width:46ch;margin:14px auto 0}
+.end .big{font-size:64px;color:var(--rose);line-height:1;margin-top:20px;display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:22px 16px 34px;background:#14051a}
+</style>
+<section class="band end">
+  <h2>No distance is too far</h2>
+  <p>Kilometres are just numbers. You're my favourite person in every city, on every call, in every song. I'm coming for that hug.</p>
+  <span class="big" aria-hidden="true">♥</span>
+</section>
+<footer>Made with all my love, by Arpan, for Aaruhi</footer>
+
+<style>
+.music{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:9px;background:rgba(20,5,26,.88);border:2px solid var(--rose);color:var(--ink);border-radius:999px;padding:7px 16px 7px 8px;min-height:48px;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.music:hover{background:#3a0d35}
+.music b{width:32px;height:32px;border-radius:50%;background:var(--rose);color:#2a0620;display:grid;place-items:center;font-size:17px}
+.music.on b{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<audio id="song" src="media/fitoor.mp3" loop preload="none"></audio>
+<button class="music" id="music" aria-label="Play our song"><b aria-hidden="true">♪</b><span>Play our song</span></button>
+
+<script>
+{
+const MEET = new Date(2026, 11, 29); // next time I see you: 29 December 2026
+const photos = [
+  {src:"media/p7.jpg", cap:"Where you belong", r:-3},
+  {src:"media/p6.jpg", cap:"That side-eye smile", r:2},
+  {src:"media/p1.jpg", cap:"Your kissy face", r:-2},
+  {src:"media/p2.jpg", cap:"Holding your hand", r:3},
+  {src:"media/p4.jpg", cap:"Your silly face, my favourite", r:-1},
+  {src:"media/p8.jpg", cap:"My favourite place: your shoulder", r:2},
+  {src:"media/p5.jpg", cap:"Smiling for no reason", r:-3},
+  {src:"media/p9.jpg", cap:"Pretending to be annoyed with me", r:2},
+  {src:"media/p3.jpg", cap:"Can't stop smiling", r:-2},
+  {src:"media/p12.jpg", cap:"Not letting go", r:3},
+  {src:"media/p10.jpg", cap:"Caught looking back at you", r:-1},
+  {src:"media/p11.jpg", cap:"Lost in thought (about you)", r:2},
+  {src:"media/p13.jpg", cap:"Your Uchiha boy", r:-2},
+  {src:"media/q13.jpg", cap:"Arm in arm", r:2},
+  {src:"media/q15.jpg", cap:"Side by side", r:-2},
+  {src:"media/q12.jpg", cap:"Twinning in white", r:3},
+  {src:"media/q11.jpg", cap:"Out together", r:-1},
+  {src:"media/q14.jpg", cap:"Your 'I'm cute and I know it' face", r:2},
+  {src:"media/q10.jpg", cap:"Holding on to my arm", r:-3},
+  {src:"media/q8.jpg", cap:"That cheeky grin", r:1}
+];
+const garden = [
+  ["g11","Follow me, always","big"],["g7","My girl, glowing"],["g14","Painted in light, together","w"],
+  ["g10","Never letting go of your hand"],["g6","Standing in starlight"],["g20","Only looking at you","w"],
+  ["g9","That smile"],["g1","Walking through flowers"],["g15","Us, in a sea of flowers","w"],
+  ["g3","Posing like a star"],["g12","Lost in your phone again"],["g16","Your head on my shoulder","w"],
+  ["g5","Flower girl"],["g13","Glitter suits you"],["g18","Mirror, mirror","w"],
+  ["g4","In your own world"],["g8","Me, missing you already"]
+];
+const faces = [
+  ["q9","Your soft smile"],["q1","That 'not today' look"],["q3","The stare that gets me every time"],
+  ["q7","A kiss for me?"],["q17","You and teddy"],["q5","Your squishy face"],
+  ["q20","That over-the-shoulder look"],["q6","Pouting in your jacket"],["q2","Sleepy and soft"],
+  ["q19","Grumpy baby"],["q18","Lost in thought"],["q4","Even in black and white"]
+];
+const airport = [
+  ["a1","Walking out, your arm around me"],["a2","Finally, finally"],["a3","A kiss on my cheek"],
+  ["a4","That smile, right there"],["a5","Holding on a little longer"]
+];
+const calls = [
+  ["c1","That pout, mid-call"],["c2","Lying down, still looking at me"],
+  ["c3","Caught you mid-sentence"],["c4","Falling asleep on me"]
+];
+const instax = [["m1","Shot on film, just for you",-3],["m2","Mirror, mirror",2],["m3","Turned around for you",-2],["m4","Caught myself in the mirror",3]];
+const mine = [
+  ["n1","Sunlight, plants and a messy mirror"],["m10","Kurta day, serious face"],["m8","Lift selfie, hair check"],
+  ["m15","There's the smile you like"],["n2","Golden hour curls"],["m17","Mirror, kurta, city lights"],["m7","1:23 am, missing you"],
+  ["n16","Purple tint, college day"],["m11","Too close? Never for you"],["mv1","i wanna…",1],["m18","The full look, you judge"],
+  ["m12","Hair did its thing today"],["n15","Sleepy, on the way home"],["m6","Messy hair, sleepy me"],["m13","Trying very hard to look cool"],
+  ["m19","Windy rooftop, thinking of you"],["n17","Kurta, ring, mirror"],["m14","Eyebrows on point"],["m9","The fit"],["m16","Okay, last one. Maybe."]
+];
+const garba = [
+  ["n3","Garba night, all smiles"],["n4","Mid-garba, out of breath"],["n7","With the boys"],
+  ["m5","Hands on hips, obviously"],["n6","Hair up, glasses on"],["n8","Someone stole my glasses"],
+  ["n14","Looking up, smiling at nothing"],["n5","Fixing my hair for you"],["n10","Serious faces, failed"],
+  ["n12","In the middle of the madness"],["n9","Same three, one more time"],["n11","Thinking of you, ignoring him"],
+  ["n13","Blurry, but still yours"]
+];
+const clips = [
+  ["v6","Laughing in the car",1],["v2","Sleepy selfie",0],["v4","Just us, being us",1],
+  ["v7","Your hand on your cheek, again",0],["v5","Your smile when you think I'm not looking",1],
+  ["v3","Caught on camera",0],["v1","Walking together",0]
+];
+const dayStops = [
+  ["Morning","Good morning, baby","The first text I send every single day goes to you."],
+  ["Daytime","Thinking of you","Somewhere between classes and code, my mind wanders back to you."],
+  ["Evening","Our walk","I walk, you talk, and the road suddenly feels too short."],
+  ["Night","Games & jams","Playing together and sharing songs on Spotify like we're in the same room."],
+  ["Late","Goodnight call","Your face on my screen is the last thing I want to see."]
+];
+const reasons = ["Your cute bachcha moments that make me melt","You are my good morning, every morning","My evening walks feel short when you're on the call","Losing to you in games is still fun","Our Spotify jams feel like you're right beside me","All the places we've been, and all the ones still waiting","You make the distance feel small","Your laugh, even when the network lags","How patient you are with me","You feel like home","You believe in me","Just you. All of you."];
+const opens = [
+  ["you miss me","Close your eyes. I'm missing you too, right now, probably more. Call me, even if it's late."],
+  ["you can't sleep","Put on our playlist, imagine me humming along badly, and count the days till the countdown hits zero. Sleep, baby."],
+  ["you're having a bad day","Whatever happened today, you're still my favourite person. Eat something nice, then tell me everything."],
+  ["you're angry with me","I'm sorry, really. Send me the long angry text, then let me fix it. I'm not going anywhere."],
+  ["you need a smile","Remember: you're the cutest bachcha in the world, and I'm the luckiest boy because of it."],
+  ["you're proud of yourself","I knew you'd do it. I'm so proud of you, always. Celebrate, and send me photos."]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* stars, bulbs, hearts */
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+document.getElementById("stars").innerHTML = Array.from({length:70}, () => `<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*240).toFixed(0)}" r="${(rnd()*1.6+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join("");
+const wire = document.getElementById("wire"), L = wire.getTotalLength();
+document.getElementById("bulbs").innerHTML = Array.from({length:23}, (_, i) => {
+  const p = wire.getPointAtLength(L * (i + 1) / 24);
+  return i % 4 === 1
+    ? `<use href="#ht" x="${p.x.toFixed(1)}" y="${(p.y + 14).toFixed(1)}" fill="#ff6f9c"/>`
+    : `<circle cx="${p.x.toFixed(1)}" cy="${(p.y + 6).toFixed(1)}" r="16" fill="url(#glow)"/><circle cx="${p.x.toFixed(1)}" cy="${(p.y + 6).toFixed(1)}" r="4.5" fill="#ffe2a3"/>`;
+}).join("");
+document.getElementById("hearts").innerHTML = Array.from({length:14}, () => `<span style="left:${(rnd()*96).toFixed(1)}%;font-size:${(rnd()*18+12).toFixed(0)}px;animation-duration:${(rnd()*8+9).toFixed(1)}s;animation-delay:${(-rnd()*14).toFixed(1)}s">♥</span>`).join("");
+
+/* letter */
+const ov = document.getElementById("ov");
+document.getElementById("openLetter").addEventListener("click", () => { ov.classList.add("on"); document.getElementById("closeLetter").focus(); });
+const closeL = () => ov.classList.remove("on");
+document.getElementById("closeLetter").addEventListener("click", closeL);
+ov.addEventListener("click", e => { if (e.target === ov) closeL(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeL(); });
+
+/* countdown */
+const target = MEET;
+const tick = () => {
+  const ms = Math.max(0, target - new Date()); const today = new Date() >= target;
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  document.getElementById("days").innerHTML = [[d,"days"],[h,"hours"],[m,"minutes"],[s,"seconds"]].map(([v,l]) => `<div class="tile"><b>${v}</b><small>${l}</small></div>`).join("");
+  document.getElementById("meetLine").textContent = today ? "Today's the day: 29 December. Come here. 💕" : `Until ${target.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})}. Every day apart is one day closer.`;
+};
+tick(); setInterval(tick, 1000);
+
+/* our 10ths and 10 June */
+const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const t0 = day0(new Date());
+let nm = new Date(t0.getFullYear(), t0.getMonth(), 10); if (nm < t0) nm = new Date(t0.getFullYear(), t0.getMonth() + 1, 10);
+let na = new Date(t0.getFullYear(), 5, 10); if (na < t0) na = new Date(t0.getFullYear() + 1, 5, 10);
+const dd = d => Math.round((d - t0) / 864e5);
+const dm = dd(nm), da = dd(na);
+const fmt = d => d.toLocaleDateString("en-IN", {day:"numeric", month:"long"});
+document.getElementById("annis").innerHTML = [
+  [dm === 0 ? "Today" : `${dm} ${dm === 1 ? "day" : "days"}`, dm === 0 ? "Happy new month, baby" : "until our next new month", `The 10th is our day, every month. Next: ${fmt(nm)}`],
+  [da === 0 ? "Today" : `${da} ${da === 1 ? "day" : "days"}`, da === 0 ? "Happy anniversary, my love" : "until our anniversary", "10 June, the day it all began"]
+].map(([n, h, p]) => `<div class="anni"><b>${n}</b><p><strong>${h}</strong>${p}</p></div>`).join("");
+const bn = document.getElementById("banner");
+if (da === 0) { bn.textContent = "Happy anniversary, my love 💕"; bn.hidden = false; }
+else if (dm === 0) { bn.textContent = "Happy new month, baby 💕 It's our 10th"; bn.hidden = false; }
+
+/* photos */
+const ph = (i) => `<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="pg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc2d4"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><rect width="100" height="100" fill="url(#pg${i})"/><circle cx="${20 + i*9 % 60}" cy="28" r="14" fill="#fff" opacity=".35"/><path d="M50 70C38 60 28 53 28 44a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 9-10 16-22 26Z" fill="#fff" opacity=".9"/></svg>`;
+const wall = document.getElementById("wall");
+wall.innerHTML = photos.map((p, i) => `<figure class="pol" style="--r:${p.r}deg;margin:0"><div class="ph">${p.src ? `<img src="${esc(p.src)}" alt="${esc(p.cap)}">` : ph(i)}</div><p>${esc(p.cap)}</p></figure>`).join("");
+const step = dir => wall.scrollBy({left: dir * wall.clientWidth * .7, behavior:"smooth"});
+document.getElementById("prev").addEventListener("click", () => step(-1));
+document.getElementById("next").addEventListener("click", () => step(1));
+wall.tabIndex = 0;
+wall.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+/* faces + lightbox */
+const fc = document.getElementById("faces");
+fc.innerHTML = faces.map(([f,c], i) => `<button class="face-p" style="--r:${[-2,1.5,-1,2,-1.5,1][i%6]}deg" data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+const lb = document.getElementById("lb"), lbi = document.getElementById("lbi"), lbc = document.getElementById("lbc");
+const openLb = (src, cap) => { lbi.src = src; lbi.alt = cap; lbc.textContent = cap; lb.classList.add("on"); };
+fc.addEventListener("click", e => { const b = e.target.closest(".face-p"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+wall.addEventListener("click", e => { const f = e.target.closest(".pol"); if (f) { const im = f.querySelector("img"); if (im) openLb(im.src, im.alt); } });
+const gd = document.getElementById("garden");
+gd.innerHTML = garden.map(([f,c,k]) => `<button class="gp${k ? " " + k : ""}" data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+gd.addEventListener("click", e => { const b = e.target.closest(".gp"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+
+/* your Arpan */
+const ixEl = document.getElementById("instax");
+ixEl.innerHTML = instax.map(([f,c,r]) => `<button class="ix" style="--r:${r}deg" data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+ixEl.addEventListener("click", e => { const b = e.target.closest(".ix"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+const grid = (id, list) => {
+  const el = document.getElementById(id);
+  el.innerHTML = list.map(([f,c,v], i) => { const r = [-2,1.5,-1,2,-1.5,1][i % 6];
+    return v ? `<figure class="face-p mv" style="--r:${r}deg"><video src="media/${f}.mp4" poster="media/${f}.jpg" controls playsinline preload="none"></video><span>${esc(c)}</span></figure>`
+      : `<button class="face-p" style="--r:${r}deg" data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`; }).join("");
+  el.addEventListener("click", e => { const b = e.target.closest("button.face-p"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+};
+grid("mine", mine);
+grid("garba", garba);
+
+/* airport film strip + call screenshots */
+const film = document.getElementById("film");
+film.innerHTML = airport.map(([f,c]) => `<figure class="fr" style="margin:0"><button data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"></button><p>${esc(c)}</p></figure>`).join("");
+film.addEventListener("click", e => { const b = e.target.closest(".fr button"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+const fstep = dir => film.scrollBy({left: dir * film.clientWidth * .7, behavior:"smooth"});
+document.getElementById("fprev").addEventListener("click", () => fstep(-1));
+document.getElementById("fnext").addEventListener("click", () => fstep(1));
+film.tabIndex = 0;
+film.addEventListener("keydown", e => { if (e.key === "ArrowRight") fstep(1); if (e.key === "ArrowLeft") fstep(-1); });
+const cl = document.getElementById("calls");
+cl.innerHTML = calls.map(([f,c]) => `<button class="cl" data-src="media/${f}.jpg" data-cap="${esc(c)}"><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><i>on call</i><span>${esc(c)}</span></button>`).join("");
+cl.addEventListener("click", e => { const b = e.target.closest(".cl"); if (b) openLb(b.dataset.src, b.dataset.cap); });
+document.getElementById("lbx").addEventListener("click", () => lb.classList.remove("on"));
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("on"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+/* videos */
+const reel = document.getElementById("reel");
+reel.innerHTML = clips.map(([f,c,w]) => `<figure class="clip${w ? " wide" : ""}"><video src="media/${f}.mp4" poster="media/${f}.jpg" controls playsinline preload="none"></video><figcaption>${esc(c)}</figcaption></figure>`).join("");
+reel.addEventListener("play", e => { for (const v of reel.querySelectorAll("video")) if (v !== e.target) v.pause(); }, true);
+const vstep = dir => reel.scrollBy({left: dir * reel.clientWidth * .7, behavior:"smooth"});
+document.getElementById("vprev").addEventListener("click", () => vstep(-1));
+document.getElementById("vnext").addEventListener("click", () => vstep(1));
+
+/* day, reasons, open-when */
+document.getElementById("line").innerHTML = dayStops.map(([t,h,p]) => `<div class="stop"><span class="t">${t}</span><h4>${h}</h4><p>${p}</p></div>`).join("");
+const rs = document.getElementById("reasons");
+rs.innerHTML = reasons.map((r, i) => `<button class="card" aria-label="Reason ${i+1}"><div class="in"><div class="face front"><div><b>${i+1}</b><small>tap me</small></div></div><div class="face back">${r}</div></div></button>`).join("");
+rs.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) c.classList.toggle("f"); });
+const ev = document.getElementById("envs");
+ev.innerHTML = opens.map(([w,m]) => `<button class="env" aria-expanded="false"><div class="flap"></div><div class="hd"><small>Open when</small>${w}</div><div class="msg">${m}</div></button>`).join("");
+ev.addEventListener("click", e => { const c = e.target.closest(".env"); if (c) { c.classList.toggle("o"); c.setAttribute("aria-expanded", c.classList.contains("o")); } });
+
+/* our song: Fitoor */
+const song = document.getElementById("song"), mb = document.getElementById("music"), ml = mb.querySelector("span");
+let wantSong = false, started = false, heldForVideo = false;
+const setUI = () => { const on = !song.paused; mb.classList.toggle("on", on); ml.textContent = on ? "Fitoor · tap to pause" : "Play our song"; mb.setAttribute("aria-label", on ? "Pause our song" : "Play our song"); };
+const playSong = () => { song.volume = .6; const p = song.play(); if (p) p.catch(() => {}); };
+song.addEventListener("play", setUI); song.addEventListener("pause", setUI);
+mb.addEventListener("click", () => { started = true; heldForVideo = false; if (song.paused) { wantSong = true; playSong(); } else { wantSong = false; song.pause(); } });
+document.getElementById("openLetter").addEventListener("click", () => { if (!started) { started = true; wantSong = true; playSong(); } });
+document.addEventListener("play", e => { if (e.target.tagName === "VIDEO" && !song.paused) { heldForVideo = true; song.pause(); } }, true);
+const maybeResume = e => { if (e.target.tagName !== "VIDEO" || !heldForVideo || !wantSong) return; if ([...document.querySelectorAll("video")].some(v => !v.paused && !v.ended)) return; heldForVideo = false; playSong(); };
+document.addEventListener("pause", maybeResume, true);
+document.addEventListener("ended", maybeResume, true);
+}
+</script>
+</body>
+</html>
