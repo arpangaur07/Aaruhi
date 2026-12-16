@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Aaruhi</title>
-<meta name="claude:search" content="A romantic love-letter website made for a long-distance girlfriend. Open a sealed letter, browse a polaroid photo wall, a glowing gallery from a day at an art exhibition, a grid of favourite selfies with a zoom view and a strip of short videos, flip cards of reasons I love you, a black-and-white film strip of an airport reunion hug, a wall of video-call screenshots in phone frames, a 'Your Arpan' section of instant-film mirror shots, selfies and a short clip from him, open 'open when' envelopes and watch a countdown to the next hug and to the monthly and yearly anniversaries. A floating button plays a background love song. Night-sky scene with two little houses joined by a string of fairy lights and rising hearts, in berry, rose and warm gold.">
+<meta name="claude:search" content="A romantic love-letter website made for a long-distance girlfriend. Open a sealed letter, browse a polaroid photo wall, a glowing gallery from a day at an art exhibition, a grid of favourite selfies with a zoom view and a strip of short videos, flip cards of reasons I love you, a black-and-white film strip of an airport reunion hug, a wall of video-call screenshots in phone frames, a 'Your Arpan' section of instant-film mirror shots, selfies and a short clip from him, open 'open when' envelopes and watch a countdown to the next hug and to the monthly and yearly anniversaries. Night-sky scene with two little houses joined by a string of fairy lights and rising hearts, in berry, rose and warm gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -336,16 +336,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:22px 16px 34px
 </section>
 <footer>Made with all my love, by Arpan, for Aaruhi</footer>
 
-<style>
-.music{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:9px;background:rgba(20,5,26,.88);border:2px solid var(--rose);color:var(--ink);border-radius:999px;padding:7px 16px 7px 8px;min-height:48px;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
-.music:hover{background:#3a0d35}
-.music b{width:32px;height:32px;border-radius:50%;background:var(--rose);color:#2a0620;display:grid;place-items:center;font-size:17px}
-.music.on b{animation:spin 4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-</style>
-<audio id="song" src="media/fitoor.mp3" loop preload="none"></audio>
-<button class="music" id="music" aria-label="Play our song"><b aria-hidden="true">♪</b><span>Play our song</span></button>
-
 <script>
 {
 const MEET = new Date(2026, 11, 29); // next time I see you: 29 December 2026
@@ -545,18 +535,6 @@ const ev = document.getElementById("envs");
 ev.innerHTML = opens.map(([w,m]) => `<button class="env" aria-expanded="false"><div class="flap"></div><div class="hd"><small>Open when</small>${w}</div><div class="msg">${m}</div></button>`).join("");
 ev.addEventListener("click", e => { const c = e.target.closest(".env"); if (c) { c.classList.toggle("o"); c.setAttribute("aria-expanded", c.classList.contains("o")); } });
 
-/* our song: Fitoor */
-const song = document.getElementById("song"), mb = document.getElementById("music"), ml = mb.querySelector("span");
-let wantSong = false, started = false, heldForVideo = false;
-const setUI = () => { const on = !song.paused; mb.classList.toggle("on", on); ml.textContent = on ? "Fitoor · tap to pause" : "Play our song"; mb.setAttribute("aria-label", on ? "Pause our song" : "Play our song"); };
-const playSong = () => { song.volume = .6; const p = song.play(); if (p) p.catch(() => {}); };
-song.addEventListener("play", setUI); song.addEventListener("pause", setUI);
-mb.addEventListener("click", () => { started = true; heldForVideo = false; if (song.paused) { wantSong = true; playSong(); } else { wantSong = false; song.pause(); } });
-document.getElementById("openLetter").addEventListener("click", () => { if (!started) { started = true; wantSong = true; playSong(); } });
-document.addEventListener("play", e => { if (e.target.tagName === "VIDEO" && !song.paused) { heldForVideo = true; song.pause(); } }, true);
-const maybeResume = e => { if (e.target.tagName !== "VIDEO" || !heldForVideo || !wantSong) return; if ([...document.querySelectorAll("video")].some(v => !v.paused && !v.ended)) return; heldForVideo = false; playSong(); };
-document.addEventListener("pause", maybeResume, true);
-document.addEventListener("ended", maybeResume, true);
 }
 </script>
 </body>
